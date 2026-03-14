@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: #12192b;
+    overflow: hidden;
+    height: 520px;
+  }
+
+  .wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px 0;
+  }
+
+  .marquee-wrapper {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .marquee-wrapper::before,
+  .marquee-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 120px;
+    z-index: 10;
+    pointer-events: none;
+  }
+  .marquee-wrapper::before {
+    left: 0;
+    background: linear-gradient(to right, #12192b, transparent);
+  }
+  .marquee-wrapper::after {
+    right: 0;
+    background: linear-gradient(to left, #12192b, transparent);
+  }
+
+  .marquee-track-left {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: scroll-left 35s linear infinite;
+  }
+
+  .marquee-track-right {
+    display: flex;
+    gap: 20px;
+    width: max-content;
+    animation: scroll-right 35s linear infinite;
+  }
+
+  .marquee-track-left:hover,
+  .marquee-track-right:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll-left {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes scroll-right {
+    0%   { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+  .card {
+    background: #1e2a3a;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 16px;
+    padding: 20px;
+    width: 300px;
+    flex-shrink: 0;
+  }
+
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .card-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .card-location {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: #8a9bb0;
+  }
+
+  .card-stars {
+    color: #f5a623;
+    font-size: 15px;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+  }
+
+  .card-review {
+    font-family: 'Wix Madefor Text', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #c5d0de;
+    line-height: 1.65;
+    font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+  <div class="marquee-wrapper">
+    <div class="marquee-track-left" id="track1"></div>
+  </div>
+  <div class="marquee-wrapper">
+    <div class="marquee-track-right" id="track2"></div>
+  </div>
+</div>
+
+<script>
+  const avatarColors = [
+    "#e8534a", "#3b82f6", "#10b981",
+    "#f59e0b", "#8b5cf6", "#ec4899",
+    "#06b6d4", "#84cc16"
+  ];
+
+  function getInitials(name) {
+    const parts = name.trim().split(" ");
+    if (parts.length === 1) return parts[0][0].toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  function getColor(index) {
+    return avatarColors[index % avatarColors.length];
+  }
+
+  const row1 = [
+    {
+      name: "Ramesh D.",
+      location: "Hyderabad → Mumbai",
+      review: "Excellent service! They relocated my entire household from Hyderabad to Mumbai without a scratch. Highly professional."
+    },
+    {
+      name: "Priya Sharma",
+      location: "Warangal → Bangalore",
+      review: "Very careful with all my furniture. The team was on time and handled everything with great care. Will recommend!"
+    },
+    {
+      name: "Suresh Kumar",
+      location: "Hyderabad → Chennai",
+      review: "Smooth and stress-free move. They packed everything securely and delivered right on schedule. Great experience."
+    },
+    {
+      name: "Anitha Reddy",
+      location: "Mumbai → Warangal",
+      review: "Professional staff, very polite and hardworking. Not a single item was damaged. Truly impressed with the service."
+    },
+    {
+      name: "Vijay Mohan",
+      location: "Bangalore → Hyderabad",
+      review: "Used their service for office shifting. Everything was done quickly and efficiently. Highly satisfied with the team."
+    },
+    {
+      name: "Kavitha Laxmi",
+      location: "Chennai → Mumbai",
+      review: "Best packers and movers I have used. Fair pricing, no hidden charges, and delivered everything safely."
+    }
+  ];
+
+  const row2 = [
+    {
+      name: "Arjun Patel",
+      location: "Delhi → Hyderabad",
+      review: "Fantastic experience from start to finish. The crew was efficient and took great care of all our belongings."
+    },
+    {
+      name: "Sneha Nair",
+      location: "Warangal → Pune",
+      review: "I was nervous about moving my fragile items but they packed everything so well. Zero damage. Very impressed."
+    },
+    {
+      name: "Ravi Teja",
+      location: "Hyderabad → Kolkata",
+      review: "Timely, professional, and affordable. They made a stressful move feel completely easy. Will use again for sure."
+    },
+    {
+      name: "Meena Iyer",
+      location: "Bangalore → Warangal",
+      review: "The team arrived on time, worked fast, and delivered everything safely. Great communication throughout the process."
+    },
+    {
+      name: "Deepak Singh",
+      location: "Mumbai → Bangalore",
+      review: "Reliable and trustworthy. They handled my entire home shifting without any issues. Strongly recommend them."
+    },
+    {
+      name: "Lakshmi Prasad",
+      location: "Chennai → Hyderabad",
+      review: "Outstanding service at a very reasonable price. The packers were skilled and took extra care with breakables."
+    }
+  ];
+
+  function buildCard(item, index) {
+    const initials = getInitials(item.name);
+    const color = getColor(index);
+    return `
+      <div class="card">
+        <div class="card-top">
+          <div class="avatar" style="background:${color}">${initials}</div>
+          <div class="card-meta">
+            <span class="card-name">${item.name}</span>
+            <span class="card-location">${item.location}</span>
+          </div>
+        </div>
+        <div class="card-stars">★★★★★</div>
+        <p class="card-review">"${item.review}"</p>
+      </div>
+    `;
+  }
+
+  const track1 = document.getElementById('track1');
+  const track2 = document.getElementById('track2');
+
+  const html1 = row1.map((item, i) => buildCard(item, i)).join('');
+  const html2 = row2.map((item, i) => buildCard(item, i + row1.length)).join('');
+
+  track1.innerHTML = html1 + html1;
+  track2.innerHTML = html2 + html2;
+</script>
+
+</body>
+</html>
